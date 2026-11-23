@@ -1,0 +1,63 @@
+{
+  "sample_count": 125,
+  "sample_rate_hz": 5.0,
+  "first_frame_id": 0,
+  "last_frame_id": 744,
+  "coverage": {
+    "grippers": {
+      "left": {
+        "open_samples": 125,
+        "closed_samples": 0,
+        "state_transitions": [],
+        "closure_starts": []
+      },
+      "right": {
+        "open_samples": 125,
+        "closed_samples": 0,
+        "state_transitions": [],
+        "closure_starts": []
+      }
+    },
+    "base": {
+      "stationary_samples": 80,
+      "moving_samples": 45,
+      "maximum_planar_command": 0.9708784222602844,
+      "moving_intervals": [
+        [
+          1,
+          21
+        ],
+        [
+          29,
+          43
+        ],
+        [
+          91,
+          99
+        ]
+      ]
+    },
+    "arms": {
+      "left": {
+        "target_path_length_m": 2.481581449508667,
+        "maximum_target_step_m": 0.10831806063652039
+      },
+      "right": {
+        "target_path_length_m": 2.0325706005096436,
+        "maximum_target_step_m": 0.1111719012260437
+      }
+    }
+  },
+  "local_assets": [
+    {
+      "path": "training_data\\multicamera_opening\\multicamera_dataset.npz",
+      "size_mb": 6.25,
+      "extension": ".npz"
+    },
+    {
+      "path": "training_data\\open_chamber\\opening_dataset.npz",
+      "size_mb": 3.427,
+      "extension": ".npz"
+    }
+  ]
+}

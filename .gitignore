@@ -18,3 +18,17 @@ venv/
 build/
 dist/
 configs/evaluation/*.local.yml
+__pycache__/
+.venv/
+venv/
+*.pyc
+.env
+*.pt
+*.pth
+*.ckpt
+*.onnx
+*.h5
+*.mp4
+*.avi
+*.npy
+*.npz

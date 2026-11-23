@@ -1,0 +1,23 @@
+{
+  "total_frames": 2096,
+  "training_pairs": 1463,
+  "validation_pairs": 310,
+  "test_pairs": 311,
+  "best_validation_loss": 1.0849506197437164,
+  "left_position_error_m": 0.10441157966852188,
+  "right_position_error_m": 0.1865978240966797,
+  "left_rotation_error_deg": 20.26529657922529,
+  "right_rotation_error_deg": 38.6652216936277,
+  "left_min_quaternion_norm": 0.8911921977996826,
+  "right_min_quaternion_norm": 0.8789892792701721,
+  "right_gripper_accuracy": 0.9356913183279743,
+  "majority_class_gripper_baseline": 0.6784565916398714,
+  "startup_base_speed": 0.01849837228655815,
+  "notes": [
+    "Single demonstration episode",
+    "Chronological split with excluded boundary windows",
+    "First-person camera only",
+    "No independent simulator generalization established",
+    "No live robot execution authorized"
+  ]
+}

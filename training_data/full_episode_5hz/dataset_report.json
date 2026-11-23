@@ -1,0 +1,32 @@
+{
+  "source_frames": 12572,
+  "sample_frames": 2096,
+  "source_fps": 30,
+  "sample_fps": 5,
+  "right_closed_samples": 1216,
+  "right_open_samples": 880,
+  "left_closed_samples": 0,
+  "first_frame_id": 0,
+  "last_frame_id": 12570,
+  "camera_shapes": {
+    "first_person": [
+      2096,
+      120,
+      160,
+      3
+    ],
+    "left_hand": [
+      2096,
+      112,
+      112,
+      3
+    ],
+    "right_hand": [
+      2096,
+      112,
+      112,
+      3
+    ]
+  },
+  "note": "Single-episode regular 5 Hz dataset. Camera/action alignment is based on matching published frame indices. Gripper states are commanded actions, not verified grasp success."
+}
