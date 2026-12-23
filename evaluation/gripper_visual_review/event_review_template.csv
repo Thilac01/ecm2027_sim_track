@@ -1,0 +1,9 @@
+event,closure_frame,closure_time_s,review_image,object_visible,gripper_contacts_object,object_moves_with_gripper,likely_task_phase,notes
+1,1103,36.7667,event_01_review.png,not_reviewed,not_reviewed,not_reviewed,not_reviewed,
+2,1720,57.3333,event_02_review.png,not_reviewed,not_reviewed,not_reviewed,not_reviewed,
+3,3787,126.2333,event_03_review.png,not_reviewed,not_reviewed,not_reviewed,not_reviewed,
+4,4375,145.8333,event_04_review.png,not_reviewed,not_reviewed,not_reviewed,not_reviewed,
+5,4583,152.7667,event_05_review.png,not_reviewed,not_reviewed,not_reviewed,not_reviewed,
+6,5947,198.2333,event_06_review.png,not_reviewed,not_reviewed,not_reviewed,not_reviewed,
+7,6584,219.4667,event_07_review.png,not_reviewed,not_reviewed,not_reviewed,not_reviewed,
+8,10168,338.9333,event_08_review.png,not_reviewed,not_reviewed,not_reviewed,not_reviewed,

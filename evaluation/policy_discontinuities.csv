@@ -1,0 +1,6 @@
+arm,frame_before,frame_after,time_s,position_step_m,rotation_step_deg
+Left,18,19,3.8,0.071207,5.3846
+Left,19,20,4.0,0.085145,101.676
+Left,20,21,4.2,0.074775,69.7782
+Right,19,20,4.0,0.06614,40.9152
+Right,20,21,4.2,0.118094,17.2562

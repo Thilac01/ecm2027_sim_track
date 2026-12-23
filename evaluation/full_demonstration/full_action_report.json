@@ -1,0 +1,81 @@
+{
+  "source": "rocochallenge2025/ecm2027_sim_data",
+  "fps": 30.0,
+  "frames": 12572,
+  "duration_s": 419.06666666666666,
+  "left_gripper": {
+    "open_frames": 12572,
+    "closed_frames": 0,
+    "transition_frames": [],
+    "closure_start_frames": [],
+    "closed_ranges": []
+  },
+  "right_gripper": {
+    "open_frames": 5270,
+    "closed_frames": 7302,
+    "transition_frames": [
+      1103,
+      1383,
+      1720,
+      2631,
+      3787,
+      4103,
+      4375,
+      4426,
+      4583,
+      4979,
+      5947,
+      6280,
+      6584,
+      9796,
+      10168,
+      11971
+    ],
+    "closure_start_frames": [
+      1103,
+      1720,
+      3787,
+      4375,
+      4583,
+      5947,
+      6584,
+      10168
+    ],
+    "closed_ranges": [
+      [
+        1103,
+        1382
+      ],
+      [
+        1720,
+        2630
+      ],
+      [
+        3787,
+        4102
+      ],
+      [
+        4375,
+        4425
+      ],
+      [
+        4583,
+        4978
+      ],
+      [
+        5947,
+        6279
+      ],
+      [
+        6584,
+        9795
+      ],
+      [
+        10168,
+        11970
+      ]
+    ]
+  },
+  "stationary_frames": 9042,
+  "moving_frames": 3530
+}

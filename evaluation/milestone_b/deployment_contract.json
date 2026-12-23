@@ -1,0 +1,30 @@
+{
+  "repository_commit": "d33a4f69b2552fec8e45a336598dc00ec86005ca",
+  "repository_branch": "main",
+  "repository_remote": "https://github.com/Thilac01/ecm2027_sim_track.git",
+  "checkpoint_sha256": "70db8489ee3bd63002d8a7ab78fd6dac1f413f01856bfae4e5c83cdf1810c6c2",
+  "checkpoint_path": "C:\\Users\\thila\\Documents\\ECM2027\\ecm2027_sim_track\\models\\full_episode_lstm_v3.pt",
+  "training_samples": 2096,
+  "checks": {
+    "20D action normalization": true,
+    "sequence length 4": true,
+    "V3 objective": true,
+    "gripper encoding": true,
+    "gripper logits unscaled": true,
+    "normalization finite": true,
+    "positive normalization scales": true,
+    "image format": true,
+    "demonstration 20D": true,
+    "5 Hz sample spacing": true
+  },
+  "action_dimension": 19,
+  "prediction_dimension": 20,
+  "documented_arm_action_frame": "robot_root",
+  "documented_eef_position_frame": "environment_local",
+  "documented_eef_orientation_frame": "world",
+  "quaternion_order": "xyzw",
+  "simulator_rollout_verified": false,
+  "dataset_action_frame_verified": false,
+  "robot_root_pose_observed": false,
+  "collision_safety_verified": false
+}

@@ -1,0 +1,10 @@
+ECM 2027 | Chamber Service | simulation policy
+Linux amd64. Suggested starting allocation for the client: 2 vCPU and 2 GiB RAM.
+GPU count 0. GPU memory 0 MiB. CPU-only NumPy. These are sizing estimates.
+The evaluator hosts Isaac Sim separately. Set ECM27_EVAL_ENDPOINT=host:port.
+The client initiates gRPC calls only to that endpoint. No runtime downloads.
+The default entrypoint is /usr/local/bin/python /app/client.py.
+Run the image with --self-test to use a loopback mock instead.
+Source protocol: https://github.com/rocochallenge/ecm2027_sim_track/blob/main/robofinals/distributed/policy_v1.proto
+Demonstrations: https://huggingface.co/datasets/sgeaichallenge/ecm2027_sim_data
+Evaluation status: offline candidate. No Isaac Sim score established.

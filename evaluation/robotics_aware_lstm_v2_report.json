@@ -1,0 +1,29 @@
+{
+  "initial_validation_loss": 1.0033128387049626,
+  "best_validation_loss": 0.9542769444616217,
+  "train_pairs": 83,
+  "validation_pairs": 19,
+  "test_pairs": 19,
+  "v1": {
+    "raw_mae": 0.10521155595779419,
+    "left_position_error_m": 0.3402160704135895,
+    "right_position_error_m": 0.16231033205986023,
+    "left_rotation_error_deg": 30.173279085810833,
+    "right_rotation_error_deg": 14.346924690144235,
+    "native_base_mae": 0.02999981865286827,
+    "left_raw_quaternion_min_norm": 0.6636871099472046,
+    "right_raw_quaternion_min_norm": 1.0015867948532104,
+    "gripper_accuracy_percent": 100.0
+  },
+  "v2": {
+    "raw_mae": 0.10760290920734406,
+    "left_position_error_m": 0.335545152425766,
+    "right_position_error_m": 0.16648276150226593,
+    "left_rotation_error_deg": 33.16555512816974,
+    "right_rotation_error_deg": 14.592150527705328,
+    "native_base_mae": 0.031753018498420715,
+    "left_raw_quaternion_min_norm": 0.9378159642219543,
+    "right_raw_quaternion_min_norm": 1.1065623760223389,
+    "gripper_accuracy_percent": 100.0
+  }
+}

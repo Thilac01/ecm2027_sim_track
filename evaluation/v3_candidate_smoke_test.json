@@ -1,0 +1,14 @@
+{
+  "checkpoint": "C:\\Users\\thila\\Documents\\ECM2027\\ecm2027_sim_track\\models\\full_episode_lstm_v3.pt",
+  "environments": 2,
+  "control_ticks_per_environment": 30,
+  "inference_counts_before_reset": [
+    3,
+    3
+  ],
+  "first_action_reset_max_delta": 0.0,
+  "offline_contract_passed": true,
+  "simulator_execution_enabled": false,
+  "physical_safety_verified": false,
+  "task_completion_verified": false
+}
