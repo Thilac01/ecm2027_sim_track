@@ -1,0 +1,16 @@
+# Required for running the policy, including when the parent ignores *.npz.
+!/app/model.npz
+
+__pycache__/
+*.py[cod]
+.venv/
+*.h5
+*.hdf5
+*.part
+*.tgz
+*.tar
+*.tar.gz
+*.zip
+*.log
+/fk*.npz
+/dist/

@@ -1,0 +1,27 @@
+ECM 2027  |  Offline verification, 23 December 2026
+Image tag    ecm27-policy:candidate
+Archive      ECM2027_Policy.tar.gz
+Bytes        74413683
+SHA-256      49f3facfc8bfe5a2a345ee4beeaa1f7557b491f85b83a3752f9ac68fee8507cd
+
+PASS  Skopeo inspection of the compressed Linux amd64 Docker archive.
+PASS  Five layer digests checked and application bytes compared with source.
+PASS  Unpacked image filesystem ran the Python entrypoint with loopback gRPC.
+PASS  1, 2 and 27 observation slots in numerical tests.
+PASS  Three-slot RPC test with busy rejection and independent episode resets.
+PASS  27 combinations of planar pose error in an ideal kinematic update.
+PASS  Synthetic green target and blank-frame rejection. Two retry limit.
+PASS  85 alignment steps and 4,639 reference steps via a mock server with
+      recorded joint and wrist data, blank cameras, and no simulated physics.
+      All six right-gripper command changes occurred in the expected order.
+PASS  With the reference sponge coordinates supplied, the maximum absolute
+      difference from the compiled reference was 9.46e-6 across action fields.
+      This is a software regression test with recorded observations.
+PASS  Kinematic reconstruction on the reference episode had maximum planar
+      position discrepancy below 1e-6 m against recorded simulator poses.
+      This measures numerical consistency using simulator-provided observations.
+
+No Docker daemon, Windows PowerShell, Isaac Sim GPU rollout or official score
+was available. The image filesystem was exercised in an isolated Linux root.
+The mock server closed after its final check, causing the expected client exit.
+No competition entry has been sent.
