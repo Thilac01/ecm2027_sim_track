@@ -82,6 +82,17 @@ def main():
             p.State(1156, retry=attempt), p.XY[1156], p.ANGLE[1156], 1.65, b""
         )
         assert s.tick == (1090 if attempt < 2 else 1157)
+    # Phase advancement must be conditional, bounded and recoverable.
+    for t, limit in p.SETTLE_LIMITS.items():
+        err = np.array([0.08, 0.0])
+        action, stalled = p.control(p.State(t), p.XY[t] + err, p.ANGLE[t], 0, b"")
+        valid(action.reshape(1, -1))
+        assert stalled.tick == t and stalled.settle == 1
+        _, aligned = p.control(stalled, p.XY[t], p.ANGLE[t], 0, b"")
+        assert aligned.tick == t + 1 and aligned.settle == 0
+        _, capped = p.control(p.State(t, settle=limit), p.XY[t] + err, p.ANGLE[t], 0, b"")
+        assert capped.tick == t + 1 and capped.settle == 0
+    print("PASS bounded phase settling and immediate recovery")
     im = np.zeros((480, 640, 3), np.uint8)
     im[380:397, 310:335] = [195, 235, 225]
     assert np.allclose(p.detect(im.tobytes()), [0.37, -0.5])
