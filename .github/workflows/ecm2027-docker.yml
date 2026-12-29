@@ -1,0 +1,36 @@
+name: ECM2027 Docker submission
+on:
+  push:
+    branches: [ecm2027-adaptive-candidate]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  package:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: submission
+          lfs: false
+      - name: Verify compiled model
+        run: |
+          cd submission
+          echo 'e755369056735e03af6062740078d435c68f33d80acf0714dc81609b894c14c0  app/model.npz' | sha256sum -c -
+      - name: Build image
+        run: docker build --platform linux/amd64 -t ecm27-policy:candidate submission
+      - name: Offline self-test
+        run: docker run --rm --network none --platform linux/amd64 ecm27-policy:candidate --self-test
+      - name: Export submission
+        run: |
+          mkdir -p dist
+          docker save -o dist/ECM2027_Policy.tar ecm27-policy:candidate
+          cd dist
+          sha256sum ECM2027_Policy.tar > SHA256SUMS.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ECM2027_Policy
+          path: dist/
+          if-no-files-found: error
+          retention-days: 7

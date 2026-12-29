@@ -11,6 +11,9 @@ with np.load(Path(__file__).with_name("model.npz"), allow_pickle=False) as d:
         d[k] for k in ("ref", "xy", "angle", "sponge", "w", "b", "R")
     )
 HOLD = 85
+# Bounded, per-environment settling before the first approach and three pickup phases.
+# No score, hidden object pose, or simulator state is used.
+SETTLE_LIMITS = {0: 120, 609: 25, 969: 25, 3444: 25}
 INDEX = np.array(
     [
         [0, 5, 46, 47, 48, 50, 53, 55, 57, 59, 61, 63],
@@ -92,6 +95,7 @@ class State:
     tick: int = -HOLD
     sightings: tuple = ()
     retry: int = 0
+    settle: int = 0
 
 
 def control(state, xy, angle, grip, image):
@@ -133,11 +137,20 @@ def control(state, xy, angle, grip, image):
                 offset += np.array([[0, 0], [0.018, 0], [-0.018, 0.012]])[state.retry]
             blend = min(1.0, (t - 969) / 96, (1240 - t) / 80)
             a[7:9] += blend * planar(offset, -angle)
+    limit = SETTLE_LIMITS.get(t, 0)
+    pos_tol, yaw_tol = (0.018, 0.03) if t == 0 else (0.035, 0.06)
+    settling = (state.settle < limit and
+                (np.linalg.norm(delta) > pos_tol or abs(da) > yaw_tol))
+    if settling:
+        # Hold the arm target at the phase boundary while removing base
+        # feedforward; continue closed-loop base and arm compensation.
+        a[16:] = 0
     corr = np.clip(np.r_[6 * shift, 6 * da], [-0.35, -0.35, -0.55], [0.35, 0.35, 0.55])
     a[16:] += MIX @ corr
     for k in (3, 10):
         a[k : k + 4] /= np.linalg.norm(a[k : k + 4])
-    nxt = replace(state, tick=t + 1)
+    nxt = replace(state, tick=t if settling else t + 1,
+                  settle=state.settle + 1 if settling else 0)
     # Empty full closure differs from the partial closure in a sponge grasp.
     if t == 1156 and grip > 1.48 and state.retry < 2:
         nxt = replace(state, tick=1090, retry=state.retry + 1)
